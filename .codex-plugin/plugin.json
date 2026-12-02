@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "description": "Create accurate Dark War Survival visual guides and infographics in the 541 • PRIMΣ style.",
   "author": {
-    "name": "541 • PRIMΣ"
+    "name": "Rohan Satkar",
+    "url": "https://github.com/Coderxrohan"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Dark War Studio",
     "shortDescription": "Dark War visual game guides",
     "longDescription": "Create clear, shareable Dark War Survival guides from screenshots, questions and gameplay strategies. Includes a consistent red, gold and navy design system, four visual references, and a workflow for checking game information and image accuracy. Unofficial community guide creator. Image generation and web research depend on tools available in the host.",
-    "developerName": "541 • PRIMΣ",
+    "developerName": "Rohan Satkar",
+    "websiteURL": "https://github.com/Coderxrohan",
     "category": "Creativity",
     "capabilities": [
       "Game guide design",
@@ -24,7 +26,7 @@
     ],
     "brandColor": "#B51212",
     "brandColorDark": "#FFD52F",
-    "composerIcon": "./assets/logo.png",
-    "logo": "./assets/logo.png"
+    "composerIcon": "./assets/composer-icon.jpg",
+    "logo": "./assets/logo.jpg"
   }
 }

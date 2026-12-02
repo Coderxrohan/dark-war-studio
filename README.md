@@ -7,9 +7,12 @@ An unofficial, single-skill plugin for creating Dark War Survival visual guides.
 ## Contents
 
 - `.codex-plugin/plugin.json` — OpenAI-supported Codex compatibility manifest.
-- `assets/logo.png` — white-background DW cube logo, 512 × 512.
+- `assets/logo.jpg` — listing logo, 1254 × 1254.
+- `assets/composer-icon.jpg` — composer icon using the same DW cube artwork, 1254 × 1254.
 - `skills/dark-war-studio/SKILL.md` — workflow, design rules and quality checks.
 - `skills/dark-war-studio/references/` — four PNG examples and a reference style guide.
+
+[Logo on GitHub](https://github.com/Coderxrohan/dark-war-studio/blob/main/assets/logo.png)
 
 ## Use
 
