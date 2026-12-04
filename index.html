@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark War Studio — 541 • PRIMΣ Visual Guide Creator</title>
+  <meta name="description" content="Create accurate, high-impact Dark War Survival visual guides and infographics with the official 541 • PRIMΣ visual identity." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dw: {
+              navy: '#071827',
+              navyDark: '#040d16',
+              navyLight: '#10283D',
+              redDark: '#650909',
+              red: '#B51212',
+              redBright: '#F32626',
+              gold: '#FFD52F',
+              goldDark: '#FFB51C',
+              cream: '#FFF1DF',
+              creamDark: '#F5E3D0',
+              lime: '#A5ED28',
+              charcoal: '#1E293B',
+              border: '#2A3F55'
+            }
+          },
+          fontFamily: {
+            condensed: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-dw-navyDark text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-dw-red selection:text-white">
+
+  <!-- TOP HEADER / NAVIGATION -->
+  <header class="bg-dw-navy/90 backdrop-blur-md border-b border-dw-border/60 sticky top-0 z-50 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Brand / Logo -->
+        <div class="flex items-center space-x-3">
+          <div class="relative group cursor-pointer">
+            <img src="assets/composer-icon.jpg" alt="Dark War Studio Logo" class="w-10 h-10 rounded-lg border border-dw-gold/40 shadow-lg shadow-dw-red/20 group-hover:border-dw-gold transition-all" />
+            <div class="absolute -top-1 -right-1 w-3 h-3 bg-dw-lime rounded-full border-2 border-dw-navy animate-pulse"></div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-condensed font-black italic tracking-wide text-xl text-white">DARK WAR</span>
+              <span class="font-condensed font-black italic tracking-wide text-xl text-dw-redBright">STUDIO</span>
+              <span class="bg-gradient-to-r from-dw-gold to-dw-goldDark text-dw-navyDark text-[10px] font-black px-1.5 py-0.5 rounded tracking-widest uppercase">PRIMΣ</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium">541 • PRIMΣ Visual Guide Platform</p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="hidden md:flex items-center space-x-1 bg-dw-navyDark/60 p-1.5 rounded-xl border border-dw-border/40">
+          <button data-tab="studio" class="nav-tab active flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+            <i data-lucide="sparkles" class="w-4 h-4 text-dw-gold"></i>
+            Guide Studio
+          </button>
+          <button data-tab="gallery" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+            <i data-lucide="grid" class="w-4 h-4 text-dw-gold"></i>
+            Guide Gallery
+          </button>
+          <button data-tab="database" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+            <i data-lucide="shield" class="w-4 h-4 text-dw-gold"></i>
+            Hero & Swap DB
+          </button>
+          <button data-tab="styleguide" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all">
+            <i data-lucide="palette" class="w-4 h-4 text-dw-gold"></i>
+            Style Guide
+          </button>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center space-x-3">
+          <button id="quickExportBtn" class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-dw-red to-dw-redBright hover:from-dw-redBright hover:to-red-500 text-white font-semibold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg shadow-lg shadow-dw-red/30 transition-all transform active:scale-95 border border-dw-gold/30">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Export 1254px Guide
+          </button>
+          
+          <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-300 hover:text-white rounded-lg hover:bg-dw-navyLight">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Bar -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-dw-border/60 bg-dw-navy/95 px-4 pt-2 pb-4 space-y-1">
+      <button data-tab="studio" class="mobile-nav-tab active flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-semibold">
+        <i data-lucide="sparkles" class="w-4 h-4 text-dw-gold"></i> Guide Studio
+      </button>
+      <button data-tab="gallery" class="mobile-nav-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-semibold">
+        <i data-lucide="grid" class="w-4 h-4 text-dw-gold"></i> Guide Gallery
+      </button>
+      <button data-tab="database" class="mobile-nav-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-semibold">
+        <i data-lucide="shield" class="w-4 h-4 text-dw-gold"></i> Hero & Swap DB
+      </button>
+      <button data-tab="styleguide" class="mobile-nav-tab flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-semibold">
+        <i data-lucide="palette" class="w-4 h-4 text-dw-gold"></i> Style Guide Specs
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- VIEW 1: GUIDE STUDIO (INTERACTIVE GENERATOR) -->
+    <section id="view-studio" class="view-panel active">
+      
+      <!-- Studio Header Controls -->
+      <div class="mb-6 bg-dw-navyLight/60 border border-dw-border/60 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold text-dw-gold uppercase tracking-widest mb-1">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Live Visual Guide Builder
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black font-condensed tracking-wide text-white uppercase italic">
+            541 • PRIMΣ Guide Renderer
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300">Customize templates, hero priorities, screenshots, and export pixel-perfect 1254×1254 infographics.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Template Selector Dropdown -->
+          <div class="relative min-w-[220px]">
+            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Layout Template</label>
+            <select id="presetTemplateSelect" class="w-full bg-dw-navyDark border border-dw-border/80 rounded-lg px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-dw-gold transition-all">
+              <option value="equipment-staging">Mechanic: What is Staging?</option>
+              <option value="equipment-priority">Hero Row: Top 5 Equipment Priority</option>
+              <option value="exclusive-weapon-swap">Comparison: Exclusive Weapon Swap</option>
+              <option value="third-skill-guide">Hero Focus: Catherine & Rex Skill Guide</option>
+              <option value="custom">Blank Custom Studio Layout</option>
+            </select>
+          </div>
+
+          <!-- Reset / Randomize -->
+          <div class="flex items-end gap-2 pt-4 md:pt-0">
+            <button id="resetStudioBtn" class="flex items-center gap-1.5 bg-dw-navyDark hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-2 rounded-lg text-xs font-semibold border border-dw-border/60 transition-all">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Defaults
+            </button>
+            <button id="renderCanvasBtn" class="flex items-center gap-1.5 bg-gradient-to-r from-dw-gold to-dw-goldDark hover:opacity-90 text-dw-navyDark font-black px-4 py-2 rounded-lg text-xs tracking-wide uppercase transition-all shadow-md">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Canvas
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Layout Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- LEFT CONTROL PANEL (Form Inputs) -->
+        <div class="lg:col-span-5 space-y-5">
+          
+          <!-- Collapsible Sections Container -->
+          <div class="bg-dw-navy/90 border border-dw-border/80 rounded-2xl overflow-hidden shadow-2xl">
+            
+            <!-- Accordion 1: Header & Banner Titles -->
+            <div class="border-b border-dw-border/60">
+              <button class="accordion-toggle w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-white hover:bg-dw-navyLight/50 transition-all">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="type" class="w-4 h-4 text-dw-gold"></i>
+                  Header & Title Banners
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-icon"></i>
+              </button>
+              <div class="accordion-content p-5 space-y-4 bg-dw-navyDark/40">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Game Mark Title</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="inputGameMarkLeft" value="DARK WAR" class="dw-input" placeholder="DARK WAR" />
+                    <input type="text" id="inputGameMarkRight" value="SURVIVAL" class="dw-input text-dw-redBright" placeholder="SURVIVAL" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Main Banner Title (Red Banner)</label>
+                  <input type="text" id="inputMainTitle" value="WHAT IS STAGING? (STAR UP)" class="dw-input" placeholder="Banner Title..." />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Subtitle / Strategy Strip</label>
+                  <input type="text" id="inputSubtitle" value="Understanding Equipment Tier Upgrades & Multipliers" class="dw-input" placeholder="Subtitle copy..." />
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion 2: Left Content & Image Upload -->
+            <div class="border-b border-dw-border/60">
+              <button class="accordion-toggle w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-white hover:bg-dw-navyLight/50 transition-all">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="image" class="w-4 h-4 text-dw-gold"></i>
+                  Left Panel & Screenshot Slot
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-icon"></i>
+              </button>
+              <div class="accordion-content p-5 space-y-4 bg-dw-navyDark/40">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Upload Custom Game Screenshot</label>
+                  <div class="flex items-center gap-2">
+                    <label class="flex-grow flex items-center justify-center gap-2 bg-dw-navyLight hover:bg-slate-800 text-slate-200 border border-dashed border-dw-border/80 rounded-lg px-3 py-2 text-xs font-semibold cursor-pointer transition-all">
+                      <i data-lucide="upload-cloud" class="w-4 h-4 text-dw-gold"></i>
+                      <span>Choose File...</span>
+                      <input type="file" id="inputImageFile" accept="image/*" class="hidden" />
+                    </label>
+                    <button id="clearImageBtn" class="bg-red-950/60 hover:bg-red-900 text-red-200 px-3 py-2 rounded-lg text-xs font-bold border border-red-800/40">Clear</button>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-1">Upload authentic hero inventory, equipment staging, or skill tooltips.</p>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Left Panel Label / Caption</label>
+                  <input type="text" id="inputLeftCaption" value="EQUIPMENT STAGING OVERVIEW" class="dw-input" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion 3: Right Callout Panels -->
+            <div class="border-b border-dw-border/60">
+              <button class="accordion-toggle w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-white hover:bg-dw-navyLight/50 transition-all">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="list-checks" class="w-4 h-4 text-dw-gold"></i>
+                  Explanation Panels & Bullet Points
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-icon"></i>
+              </button>
+              <div class="accordion-content p-5 space-y-4 bg-dw-navyDark/40">
+                
+                <div>
+                  <label class="block text-xs font-bold text-dw-gold mb-1">Panel 1: Core Definition (Cream Panel)</label>
+                  <textarea id="inputPanel1" rows="3" class="dw-input text-xs font-medium" placeholder="Explanation text...">Staging increases base stat scaling by converting duplicate blueprints into star tiers. Each stage adds +15% total attributes.</textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-dw-gold mb-1">Panel 2: Stat Boost / Upgrade Path</label>
+                  <textarea id="inputPanel2" rows="3" class="dw-input text-xs font-medium" placeholder="Secondary details...">Focus staging on Weapon and Armor first. Stat bonuses compound linearly per tier level.</textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-dw-lime mb-1">Positive Stat Arrow Boost (+%)</label>
+                  <input type="text" id="inputStatBoost" value="+28.4% ATK & DEF MULTIPLIER" class="dw-input border-dw-lime/40 text-dw-lime font-bold" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion 4: Key Takeaway & Warning Banner -->
+            <div class="border-b border-dw-border/60">
+              <button class="accordion-toggle w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-white hover:bg-dw-navyLight/50 transition-all">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-dw-gold"></i>
+                  Takeaway & Warning Banner
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-icon"></i>
+              </button>
+              <div class="accordion-content p-5 space-y-4 bg-dw-navyDark/40">
+                <div>
+                  <label class="block text-xs font-bold text-dw-gold mb-1">Key Takeaway Header & Text</label>
+                  <input type="text" id="inputTakeawayTitle" value="KEY TAKEAWAY" class="dw-input font-bold text-dw-gold mb-1.5" />
+                  <textarea id="inputTakeawayText" rows="2" class="dw-input text-xs" placeholder="Key takeaway summary...">Always prioritize staging S-Tier heroes before upgrading secondary A-Tier equipment.</textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-dw-redBright mb-1">Full-Width Warning Banner (Red)</label>
+                  <input type="text" id="inputWarningText" value="IMPORTANT: Staging resets equipment level to 1, but retains all spent blueprint resources!" class="dw-input border-dw-red/60 text-red-200" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Accordion 5: Watermark & Branding Compliance -->
+            <div>
+              <button class="accordion-toggle w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-white hover:bg-dw-navyLight/50 transition-all">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-dw-gold"></i>
+                  Watermark & Quality Verification
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-icon"></i>
+              </button>
+              <div class="accordion-content p-5 space-y-4 bg-dw-navyDark/40">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Watermark Text (Mandatory)</label>
+                  <input type="text" id="inputWatermark" value="541 • PRIMΣ" class="dw-input font-mono font-bold text-center text-dw-gold tracking-widest bg-dw-navyDark" readonly />
+                  <p class="text-[11px] text-slate-400 mt-1">Preserves exact Greek capital sigma (Σ) and bullet (•) as specified in rule #48.</p>
+                </div>
+
+                <div class="bg-dw-navyLight/60 p-3 rounded-lg border border-dw-border/40 space-y-1 text-xs">
+                  <div class="flex items-center justify-between text-slate-300">
+                    <span>Canvas Dimensions:</span>
+                    <span class="font-mono text-dw-gold font-bold">1254 × 1254 px</span>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-300">
+                    <span>Color Theme:</span>
+                    <span class="text-slate-300 font-medium">Midnight Navy / Red / Gold</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT PREVIEW CANVAS & EXPORT PANEL -->
+        <div class="lg:col-span-7 flex flex-col space-y-4">
+          
+          <!-- Canvas Container Header -->
+          <div class="bg-dw-navy/90 border border-dw-border/80 rounded-2xl p-4 flex items-center justify-between shadow-xl">
+            <div class="flex items-center space-x-2">
+              <span class="w-3 h-3 rounded-full bg-dw-lime"></span>
+              <span class="text-xs font-bold text-slate-200 uppercase tracking-wider">Live Preview Canvas (1254px Export Ready)</span>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+              <!-- Canvas Zoom Controls -->
+              <div class="flex items-center bg-dw-navyDark border border-dw-border/60 rounded-lg p-0.5 text-xs">
+                <button id="zoomOutBtn" class="px-2 py-1 text-slate-400 hover:text-white">-</button>
+                <span id="zoomLevelText" class="px-2 font-mono text-[11px] text-dw-gold">100%</span>
+                <button id="zoomInBtn" class="px-2 py-1 text-slate-400 hover:text-white">+</button>
+              </div>
+
+              <!-- Export Button -->
+              <button id="downloadPngBtn" class="flex items-center gap-1.5 bg-gradient-to-r from-dw-red to-dw-redBright hover:from-dw-redBright hover:to-red-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg shadow border border-dw-gold/30 transition-all">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Download PNG
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Viewport Box -->
+          <div class="relative bg-dw-navyDark/90 border border-dw-border/80 rounded-2xl p-4 flex items-center justify-center overflow-auto shadow-2xl min-h-[500px]">
+            <div class="canvas-wrapper relative shadow-2xl rounded-lg overflow-hidden border border-dw-gold/20">
+              <!-- Actual HTML5 Canvas Element -->
+              <canvas id="guideCanvas" width="1254" height="1254" class="w-full max-w-[650px] h-auto block rounded-lg cursor-crosshair"></canvas>
+            </div>
+          </div>
+
+          <!-- Infographic Metadata & Tips -->
+          <div class="bg-dw-navyLight/50 border border-dw-border/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-300">
+            <div class="flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-dw-gold shrink-0"></i>
+              <span>High-contrast cream/ivory panels and red titles designed for mobile discord/community readability.</span>
+            </div>
+            <button id="copyGuideDataBtn" class="shrink-0 text-dw-gold hover:underline font-semibold flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Layout JSON
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 2: GUIDE GALLERY (PRE-BUILT GUIDES) -->
+    <section id="view-gallery" class="view-panel hidden space-y-6">
+      
+      <!-- Gallery Header -->
+      <div class="bg-dw-navyLight/60 border border-dw-border/60 rounded-2xl p-6 backdrop-blur-md shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold text-dw-gold uppercase tracking-widest mb-1">
+            <i data-lucide="layout" class="w-4 h-4"></i> Official Reference Showcase
+          </div>
+          <h2 class="text-2xl font-black font-condensed tracking-wide text-white uppercase italic">
+            541 • PRIMΣ Guide Library
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">Browse verified Dark War Survival infographics. Select any guide to load it into the Studio for custom editing.</p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center gap-2" id="galleryFilterGroup">
+          <button data-filter="all" class="filter-chip active bg-dw-gold text-dw-navyDark font-bold px-3 py-1.5 rounded-lg text-xs transition-all">All Guides</button>
+          <button data-filter="mechanic" class="filter-chip bg-dw-navyDark hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold border border-dw-border/60 transition-all">Mechanics</button>
+          <button data-filter="priority" class="filter-chip bg-dw-navyDark hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold border border-dw-border/60 transition-all">Equipment Priority</button>
+          <button data-filter="swap" class="filter-chip bg-dw-navyDark hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold border border-dw-border/60 transition-all">Weapon Swap</button>
+          <button data-filter="hero" class="filter-chip bg-dw-navyDark hover:bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold border border-dw-border/60 transition-all">Hero Guides</button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="galleryGrid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: HERO & SWAP DATABASE -->
+    <section id="view-database" class="view-panel hidden space-y-6">
+      <div class="bg-dw-navyLight/60 border border-dw-border/60 rounded-2xl p-6 backdrop-blur-md shadow-xl">
+        <div class="flex items-center gap-2 text-xs font-bold text-dw-gold uppercase tracking-widest mb-1">
+          <i data-lucide="database" class="w-4 h-4"></i> Gameplay Knowledge & Stat Swap Calculator
+        </div>
+        <h2 class="text-2xl font-black font-condensed tracking-wide text-white uppercase italic">
+          Dark War Survival — Hero Equipment & Weapon Swap Database
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mb-6">Verified priority orders, exclusive weapon requirements, and staging multipliers.</p>
+
+        <!-- Swap Calculator & Tier List Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Tool 1: Swap Calculator -->
+          <div class="bg-dw-navy/90 border border-dw-border/80 rounded-xl p-5 space-y-4">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="repeat" class="w-4 h-4 text-dw-gold"></i>
+              Exclusive Weapon Swap Prerequisites
+            </h3>
+            <p class="text-xs text-slate-300">Check requirements before initiating an exclusive weapon swap during swap events.</p>
+
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Source Hero Weapon (Current)</label>
+                <select id="dbSourceHero" class="dw-input text-xs">
+                  <option value="catherine">Catherine — Sharp Senses (+10 Exclusive)</option>
+                  <option value="rex">Rex — Beastmaster Collar (+15 Exclusive)</option>
+                  <option value="valkyrie">Valkyrie — Solar Shield (+20 Exclusive)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Target Hero Weapon (Destination)</label>
+                <select id="dbTargetHero" class="dw-input text-xs">
+                  <option value="rex">Rex — Beastmaster Collar</option>
+                  <option value="catherine">Catherine — Sharp Senses</option>
+                  <option value="valkyrie">Valkyrie — Solar Shield</option>
+                </select>
+              </div>
+
+              <button id="calcSwapBtn" class="w-full bg-gradient-to-r from-dw-red to-dw-redBright text-white font-bold text-xs uppercase py-2.5 rounded-lg border border-dw-gold/30">
+                Calculate Swap Eligibility
+              </button>
+
+              <div id="swapCalcResult" class="bg-dw-navyDark p-3 rounded-lg border border-dw-gold/30 text-xs text-slate-200">
+                <span class="text-dw-gold font-bold">Prerequisites:</span> Direct swap preserves tier level & spent enhancement gems. Hero must be unequipped from active battle squad prior to confirmation.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 2: Hero Equipment Priority List -->
+          <div class="lg:col-span-2 bg-dw-navy/90 border border-dw-border/80 rounded-xl p-5 space-y-4">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-dw-gold"></i>
+              Top 5 Heroes — Equipment Upgrade Priority
+            </h3>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs text-slate-200">
+                <thead class="bg-dw-navyDark text-dw-gold uppercase text-[10px] tracking-wider border-b border-dw-border/60">
+                  <tr>
+                    <th class="p-3">Rank</th>
+                    <th class="p-3">Hero Name</th>
+                    <th class="p-3">Role</th>
+                    <th class="p-3">Priority Equipment</th>
+                    <th class="p-3">Staging Multiplier</th>
+                    <th class="p-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dw-border/40 font-medium">
+                  <tr class="hover:bg-dw-navyLight/40">
+                    <td class="p-3 font-bold text-dw-gold">#1</td>
+                    <td class="p-3 font-bold text-white">Catherine</td>
+                    <td class="p-3 text-slate-400">Main DPS / Backline</td>
+                    <td class="p-3 text-dw-lime">Exclusive Weapon (Sharp Senses)</td>
+                    <td class="p-3 font-mono text-dw-gold">+35% ATK</td>
+                    <td class="p-3">
+                      <button class="load-hero-preset-btn text-[11px] bg-dw-navyDark hover:bg-dw-red hover:text-white text-slate-300 border border-dw-border/60 px-2.5 py-1 rounded transition-all" data-hero="catherine">Load to Studio</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-dw-navyLight/40">
+                    <td class="p-3 font-bold text-dw-gold">#2</td>
+                    <td class="p-3 font-bold text-white">Rex</td>
+                    <td class="p-3 text-slate-400">Frontline Tank / Control</td>
+                    <td class="p-3 text-dw-lime">Heavy Armor & Collar</td>
+                    <td class="p-3 font-mono text-dw-gold">+28% DEF / HP</td>
+                    <td class="p-3">
+                      <button class="load-hero-preset-btn text-[11px] bg-dw-navyDark hover:bg-dw-red hover:text-white text-slate-300 border border-dw-border/60 px-2.5 py-1 rounded transition-all" data-hero="rex">Load to Studio</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-dw-navyLight/40">
+                    <td class="p-3 font-bold text-dw-gold">#3</td>
+                    <td class="p-3 font-bold text-white">Valkyrie</td>
+                    <td class="p-3 text-slate-400">Support / Buffer</td>
+                    <td class="p-3 text-dw-lime">Solar Shield</td>
+                    <td class="p-3 font-mono text-dw-gold">+22% Speed</td>
+                    <td class="p-3">
+                      <button class="load-hero-preset-btn text-[11px] bg-dw-navyDark hover:bg-dw-red hover:text-white text-slate-300 border border-dw-border/60 px-2.5 py-1 rounded transition-all" data-hero="valkyrie">Load to Studio</button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-dw-navyLight/40">
+                    <td class="p-3 font-bold text-dw-gold">#4</td>
+                    <td class="p-3 font-bold text-white">Shadowblade</td>
+                    <td class="p-3 text-slate-400">Assassin</td>
+                    <td class="p-3 text-dw-lime">Dual Daggers</td>
+                    <td class="p-3 font-mono text-dw-gold">+20% Crit Rate</td>
+                    <td class="p-3">
+                      <button class="load-hero-preset-btn text-[11px] bg-dw-navyDark hover:bg-dw-red hover:text-white text-slate-300 border border-dw-border/60 px-2.5 py-1 rounded transition-all" data-hero="shadowblade">Load to Studio</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STYLE GUIDE & BRANDING SPECS -->
+    <section id="view-styleguide" class="view-panel hidden space-y-6">
+      <div class="bg-dw-navyLight/60 border border-dw-border/60 rounded-2xl p-6 backdrop-blur-md shadow-xl">
+        <div class="flex items-center gap-2 text-xs font-bold text-dw-gold uppercase tracking-widest mb-1">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Official Design Guidelines
+        </div>
+        <h2 class="text-2xl font-black font-condensed tracking-wide text-white uppercase italic">
+          541 • PRIMΣ Style Guide & Layout Rules
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mb-6">Exact specifications, color swatches, font scaling, and watermark requirements derived from reference guides.</p>
+
+        <!-- Color Palette Grid -->
+        <div class="mb-8">
+          <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+            <i data-lucide="droplet" class="w-4 h-4 text-dw-gold"></i> Primary Color Palette
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+            <div class="bg-dw-navy border border-dw-border/60 p-3 rounded-xl text-center space-y-2">
+              <div class="h-10 rounded bg-[#071827] border border-slate-700"></div>
+              <p class="text-[11px] font-bold text-white">Navy Backdrop</p>
+              <p class="text-[10px] font-mono text-slate-400">#071827</p>
+            </div>
+            <div class="bg-dw-navy border border-dw-border/60 p-3 rounded-xl text-center space-y-2">
+              <div class="h-10 rounded bg-[#B51212] border border-slate-700"></div>
+              <p class="text-[11px] font-bold text-white">Crimson Banner</p>
+              <p class="text-[10px] font-mono text-slate-400">#B51212</p>
+            </div>
+            <div class="bg-dw-navy border border-dw-border/60 p-3 rounded-xl text-center space-y-2">
+              <div class="h-10 rounded bg-[#FFD52F] border border-slate-700"></div>
+              <p class="text-[11px] font-bold text-dw-navyDark font-black">Gold Accent</p>
+              <p class="text-[10px] font-mono text-slate-400">#FFD52F</p>
+            </div>
+            <div class="bg-dw-navy border border-dw-border/60 p-3 rounded-xl text-center space-y-2">
+              <div class="h-10 rounded bg-[#FFF1DF] border border-slate-700"></div>
+              <p class="text-[11px] font-bold text-slate-900">Cream Panel</p>
+              <p class="text-[10px] font-mono text-slate-400">#FFF1DF</p>
+            </div>
+            <div class="bg-dw-navy border border-dw-border/60 p-3 rounded-xl text-center space-y-2">
+              <div class="h-10 rounded bg-[#A5ED28] border border-slate-700"></div>
+              <p class="text-[11px] font-bold text-dw-lime">Lime Boost</p>
+              <p class="text-[10px] font-mono text-slate-400">#A5ED28</p>
+            </div>
+            <div class="bg-dw-navy border border-dw-border/60 p-3 rounded-xl text-center space-y-2">
+              <div class="h-10 rounded bg-[#F32626] border border-slate-700"></div>
+              <p class="text-[11px] font-bold text-dw-redBright">Bright Red</p>
+              <p class="text-[10px] font-mono text-slate-400">#F32626</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rules Checklist -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <div class="bg-dw-navy/90 border border-dw-border/80 rounded-xl p-5 space-y-3">
+            <h4 class="text-sm font-bold text-dw-gold uppercase tracking-wider">Mandatory Branding & Watermark</h4>
+            <div class="p-3 bg-dw-navyDark border border-dw-gold/40 rounded-lg text-center">
+              <span class="font-condensed font-black italic text-lg tracking-widest text-white">541 • PRIMΣ</span>
+            </div>
+            <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+              <li>Preserve exact Greek capital sigma (<span class="font-bold text-white">Σ</span>) and bullet (<span class="font-bold text-white">•</span>).</li>
+              <li>Position near layout anchor specified per template layout.</li>
+              <li>Keep visible height at ~30–40px on 1254px canvas with side metallic rule bars.</li>
+            </ul>
+          </div>
+
+          <div class="bg-dw-navy/90 border border-dw-border/80 rounded-xl p-5 space-y-3">
+            <h4 class="text-sm font-bold text-dw-gold uppercase tracking-wider">Layout & Typography Hierarchy</h4>
+            <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+              <li>Game Title: <span class="text-white font-bold">DARK WAR</span> (White) <span class="text-dw-redBright font-bold">SURVIVAL</span> (Red) in heavy condensed italic.</li>
+              <li>Main Headline: 48–60px visible height inside angular crimson banner with gold highlights.</li>
+              <li>Body Text: 24–30px clean sans-serif on cream or dark panels for mobile viewing clarity.</li>
+              <li>Stat Increases: Highlighted with bright lime green (<span class="text-dw-lime font-bold">#A5ED28</span>).</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: IMAGE PREVIEW / EDIT -->
+  <div id="imageModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center z-50 p-4">
+    <div class="bg-dw-navy border border-dw-border/80 rounded-2xl max-w-3xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-dw-border/60 pb-3">
+        <h3 id="modalTitle" class="text-lg font-bold text-white font-condensed tracking-wide uppercase">Guide Inspection</h3>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-6 items-center">
+        <div class="w-full md:w-1/2 bg-dw-navyDark p-2 rounded-xl border border-dw-border/60">
+          <img id="modalImage" src="" alt="Guide Preview" class="w-full h-auto rounded-lg shadow-lg" />
+        </div>
+        <div class="w-full md:w-1/2 space-y-4 text-xs text-slate-300">
+          <p id="modalDescription" class="text-sm text-slate-200">Guide explanation details...</p>
+          
+          <div class="bg-dw-navyDark p-3 rounded-lg border border-dw-border/60 space-y-2">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Dimensions:</span>
+              <span class="font-mono text-dw-gold font-bold">1254 × 1254 px</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Watermark Status:</span>
+              <span class="text-dw-lime font-bold">Verified 541 • PRIMΣ</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button id="modalLoadStudioBtn" class="flex-1 bg-gradient-to-r from-dw-gold to-dw-goldDark text-dw-navyDark font-black py-2.5 rounded-lg uppercase text-xs tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5">
+              <i data-lucide="edit" class="w-4 h-4"></i> Edit in Studio
+            </button>
+            <a id="modalDownloadLink" download="dark-war-guide.png" class="flex-1 bg-dw-navyLight hover:bg-slate-800 text-slate-200 font-bold py-2.5 rounded-lg border border-dw-border/60 flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="download" class="w-4 h-4"></i> Download
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dw-navyDark border-t border-dw-border/60 py-6 mt-12 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center space-x-2">
+        <span class="font-condensed font-black italic text-white text-base">DARK WAR STUDIO</span>
+        <span class="text-dw-gold font-mono font-bold">541 • PRIMΣ</span>
+      </div>
+      <p class="text-slate-300">Unofficial Dark War Survival visual guide creator & studio. All rights reserved.</p>
+      <div class="flex items-center space-x-4">
+        <a href="https://github.com/Coderxrohan/dark-war-studio" target="_blank" rel="noopener noreferrer" class="hover:text-dw-gold transition-all flex items-center gap-1">
+          <i data-lucide="github" class="w-4 h-4"></i> GitHub Repository
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/templates.js"></script>
+  <script src="js/canvas-renderer.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
